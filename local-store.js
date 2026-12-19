@@ -2,6 +2,7 @@
    Guarda productos, pedidos y fotos en el navegador (localStorage),
    para que la página funcione sola, sin Claude, por ejemplo en GitHub Pages. */
 (function () {
+  // Los datos quedan guardados en este navegador y dispositivo; no se sincronizan entre equipos.
   var KEY = "sweetcoffies-v1";
   var SEED = [
     { id: "papi-pollo", name: "Papi pollo", category: "rapida", price: 3.5, stock: 20 },
@@ -72,6 +73,7 @@
       var base = query(col, {});
       base.add = function (data) {
         var id = newId();
+        state[col] = state[col] || {};
         state[col][id] = clone(data);
         try { persist(); } catch (e) { delete state[col][id]; return Promise.reject({ code: "quota_exceeded" }); }
         notify();
